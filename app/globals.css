@@ -1,0 +1,158 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #0f172a 0%, #020617 55%, #000 100%);
+  color: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 0 1.5rem 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+main.page {
+  width: min(1120px, 100%);
+  padding-top: 3rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+  color: rgba(226, 232, 240, 0.75);
+}
+
+.prompt-grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-bottom: 3.5rem;
+}
+
+.prompt-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.35);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.prompt-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+.prompt-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.prompt-card__header h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.prompt-card__header button {
+  background: rgba(129, 140, 248, 0.25);
+  color: #cbd5f5;
+  border: 1px solid rgba(129, 140, 248, 0.5);
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.prompt-card__header button:hover {
+  background: rgba(129, 140, 248, 0.5);
+  color: #f8fafc;
+}
+
+.prompt-card__scenario {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.prompt-card__prompt {
+  font-family: "JetBrains Mono", "Fira Code", "Menlo", monospace;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 12px;
+  padding: 1.1rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.prompt-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.prompt-card__keyword {
+  background: rgba(148, 163, 184, 0.2);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  color: #a5f3fc;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.usage {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 36px rgba(2, 6, 23, 0.3);
+}
+
+.usage h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.usage ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  color: rgba(226, 232, 240, 0.75);
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0 1rem 2rem;
+  }
+
+  .prompt-card {
+    padding: 1.4rem;
+  }
+}
